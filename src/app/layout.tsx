@@ -13,7 +13,7 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  title: 'Thiru mangai | Assistant Professor | Portfolio',
+  title: 'Thirumangai | Assistant Professor | Portfolio',
   description: 'User Dashboard',
 };
 

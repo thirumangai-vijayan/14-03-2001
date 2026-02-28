@@ -15,7 +15,7 @@ function Footer() {
                         © {new Date().getFullYear()+" / "}
                         </span>
                         <span className="text-sm text-gray-400">
-                        Thiru mangai
+                        Thirumangai
                         </span>
                     </div>
                     <div className="flex gap-7">

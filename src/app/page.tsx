@@ -97,7 +97,7 @@ export default function Home() {
       <section className="flex flex-col justify-center items-center gap-4 max-h-[100vh]">
         <span className="text-3xl text-left font-semibold">Hi, I'm</span>
         <h1 className="font-[1000] text-center md:text-6xl text-3xl dark:dark_mode py-2">
-          Thiru mangai
+          Thirumangai Vijayan
         </h1>
         <div className="flex flex-row items-center">
             <span className="text-2xl font-normal text-neutral-600 dark:text-neutral-400">

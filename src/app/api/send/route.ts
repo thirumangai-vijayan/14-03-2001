@@ -7,7 +7,7 @@ export async function POST(request: Request) {
   const response = await request.json();
   try {
     const { data, error } = await resend.emails.send({
-      from: 'Thiru mangai <onboarding@resend.dev>',
+      from: 'Thirumangai <onboarding@resend.dev>',
       to: ['kvthirumangai2001@gmail.com'],
       subject: 'Hello world',
       react: EmailTemplate({ name: response.name,email:response.email,message:response.message }),
