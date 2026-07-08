@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import * as zod from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -34,40 +35,32 @@ function Contact() {
             message: "",
         },
     });
+    const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
     const handleSubmit = async (values: zod.infer<typeof formSchema>) => {
+        setStatus("idle");
         try {
-            var formData=new FormData();
-            formData.append('name',values.name);
-            formData.append('email',values.email);
-            formData.append('message',values.message);
-            const response = await fetch('/api/send',{
-                method:'POST',
-                body:JSON.stringify({
-                    name:values.name,
-                    email:values.email,
-                    message:values.message,
+            const response = await fetch('/api/send', {
+                method: 'POST',
+                body: JSON.stringify({
+                    name: values.name,
+                    email: values.email,
+                    message: values.message,
                 }),
-                headers:{
-                    'Content-Type':"application/json"
-                }
+                headers: {
+                    'Content-Type': "application/json",
+                },
             });
-        
-            // if (response.ok) {
-              const data = await response.json();
-              console.log('Response status:', response.status);
-              console.log('Response message:', data.message);
-            // } else {
-            //   console.log(response);
-            // }
-          } catch (error) {
-            console.error('API 요청 오류:', error);
-          }
-        // console.log(values);
 
-        // const response = await fetch('/api/send', {
-        //     method: 'POST',
-        //     body: formData,
-        // })
+            if (response.ok) {
+                setStatus("success");
+                form.reset();
+            } else {
+                setStatus("error");
+            }
+        } catch (error) {
+            console.error('Failed to send message:', error);
+            setStatus("error");
+        }
     };
     return (
         <div>
@@ -129,7 +122,24 @@ function Contact() {
                                     }}
                                 />
 
-                                <Button type="submit" variant="secondary">Submit</Button>
+                                <Button
+                                    type="submit"
+                                    variant="secondary"
+                                    disabled={form.formState.isSubmitting}
+                                >
+                                    {form.formState.isSubmitting ? "Sending..." : "Submit"}
+                                </Button>
+
+                                {status === "success" && (
+                                    <p className="text-sm font-medium text-green-600 dark:text-green-400">
+                                        ✅ Thanks! Your message has been sent successfully.
+                                    </p>
+                                )}
+                                {status === "error" && (
+                                    <p className="text-sm font-medium text-red-600 dark:text-red-400">
+                                        ⚠️ Something went wrong. Please try again later.
+                                    </p>
+                                )}
                             </form>
                         </Form>
                     </div>
