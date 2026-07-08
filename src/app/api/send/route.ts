@@ -2,6 +2,21 @@ import { EmailTemplate } from '../../(Components)/EmailTemplate';
 import { NextResponse } from "next/server";
 import { Resend } from 'resend';
 
+// TEMPORARY diagnostic — visit /api/send in a browser to inspect env wiring.
+// Remove this once email is confirmed working. It never exposes the actual key.
+export async function GET() {
+  const key = process.env.RESEND_API_KEY;
+  return NextResponse.json({
+    hasKey: !!key,
+    keyLength: key?.length ?? 0,
+    keyPrefix: key ? key.slice(0, 4) : null,
+    resendRelatedEnvVars: Object.keys(process.env).filter((k) =>
+      k.toUpperCase().includes("RESEND")
+    ),
+    vercelEnv: process.env.VERCEL_ENV ?? null,
+  });
+}
+
 export async function POST(request: Request) {
   const { name, email, message } = await request.json();
 
