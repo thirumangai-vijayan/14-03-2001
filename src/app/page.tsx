@@ -102,7 +102,7 @@ export default function Home() {
         <div className="flex flex-row items-center">
             <span className="text-2xl font-normal text-neutral-600 dark:text-neutral-400">
                 <span className="">Proficient in{" "}</span>
-              <FlipWords words={["Computer Science Fundamentals","Data science", "C"]} />
+              <FlipWords words={["Python","Data Structures & Algorithms","Computer Science Fundamentals","Data science", "Data analytics"]} />
             </span>
         </div>
         {/* <div className="flex gap-4 items-center">
