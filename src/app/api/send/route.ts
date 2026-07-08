@@ -10,15 +10,18 @@ function getEnv(name: string): string | undefined {
 // TEMPORARY diagnostic — visit /api/send in a browser to inspect env wiring.
 // Remove this once email is confirmed working. It never exposes the actual key.
 export async function GET() {
-  const key = getEnv("RESEND_API_KEY");
+  const dynamicKey = getEnv("RESEND_API_KEY");
+  const staticKey = process.env.RESEND_API_KEY;
   return NextResponse.json({
-    hasKey: !!key,
-    keyLength: key?.length ?? 0,
-    keyPrefix: key ? key.slice(0, 4) : null,
+    buildMarker: "v3-marker",
+    dynamicKeyLength: dynamicKey?.length ?? 0,
+    staticKeyLength: staticKey?.length ?? 0,
+    keyPrefix: dynamicKey ? dynamicKey.slice(0, 4) : null,
     resendRelatedEnvVars: Object.keys(process.env).filter((k) =>
       k.toUpperCase().includes("RESEND")
     ),
     vercelEnv: process.env.VERCEL_ENV ?? null,
+    commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
   });
 }
 
