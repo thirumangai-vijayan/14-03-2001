@@ -2,10 +2,15 @@ import { EmailTemplate } from '../../(Components)/EmailTemplate';
 import { NextResponse } from "next/server";
 import { Resend } from 'resend';
 
+// Read env vars dynamically so Next.js/Turbopack can't inline them at build time.
+function getEnv(name: string): string | undefined {
+  return process.env[name];
+}
+
 // TEMPORARY diagnostic — visit /api/send in a browser to inspect env wiring.
 // Remove this once email is confirmed working. It never exposes the actual key.
 export async function GET() {
-  const key = process.env.RESEND_API_KEY;
+  const key = getEnv("RESEND_API_KEY");
   return NextResponse.json({
     hasKey: !!key,
     keyLength: key?.length ?? 0,
@@ -27,7 +32,7 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
+  const apiKey = getEnv("RESEND_API_KEY");
   if (!apiKey) {
     return NextResponse.json(
       { error: "Email service is not configured (missing RESEND_API_KEY)." },
